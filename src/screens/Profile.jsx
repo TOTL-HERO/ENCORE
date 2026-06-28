@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import StatusBar from '../components/StatusBar';
 import BottomNav from '../components/BottomNav';
 import HomeIndicator from '../components/HomeIndicator';
+import { useState } from 'react';
 
 const favorites = [
   '/uploads/pasted-1782599137514-0.png',
@@ -89,11 +90,30 @@ export default function Profile() {
           ))}
         </div>
 
+        {/* Never recommend chips */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 }}>
+          <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 15, color: '#F2F0ED' }}>Never recommend</span>
+          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: '#8A8A8A', cursor: 'pointer' }}>Add genre</span>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 9 }}>
+          {['Reality TV', 'Horror', 'Musical'].map(genre => (
+            <div key={genre} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,107,74,.08)', border: '1px solid rgba(255,107,74,.25)', borderRadius: 999, padding: '6px 12px', cursor: 'pointer' }}>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 500, color: '#FF6B4A' }}>{genre}</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#FF6B4A" strokeWidth="2" strokeLinecap="round">
+                <path d="M2 2l8 8M10 2l-8 8"/>
+              </svg>
+            </div>
+          ))}
+        </div>
+
         {/* Encore+ CTA */}
         <div style={{ marginTop: 18, borderRadius: 18, background: 'linear-gradient(135deg,rgba(155,143,255,.15),rgba(255,107,74,.1))', border: '1px solid rgba(155,143,255,.2)', padding: '16px 18px', marginBottom: 14 }}>
           <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 16, color: '#F2F0ED' }}>Encore<span style={{ color: '#FF6B4A' }}>+</span></div>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, color: '#8A8A8A', marginTop: 4, lineHeight: 1.4 }}>Unlock advanced taste analytics, unlimited groups, and ad-free discovery.</div>
-          <button style={{ marginTop: 12, padding: '9px 18px', borderRadius: 10, background: 'linear-gradient(135deg,#FF6B4A,#9B8FFF)', border: 'none', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 13, color: '#fff' }}>Upgrade</button>
+          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+            <button onClick={() => navigate('/premium')} style={{ flex: 1, padding: '9px 18px', borderRadius: 10, background: 'linear-gradient(135deg,#FF6B4A,#9B8FFF)', border: 'none', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 13, color: '#fff' }}>Upgrade</button>
+            <button onClick={() => navigate('/wrapped')} style={{ padding: '9px 14px', borderRadius: 10, background: '#242424', border: '1px solid #2a2a2a', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 13, color: '#8A8A8A' }}>2024 Wrapped</button>
+          </div>
         </div>
       </div>
 

@@ -103,6 +103,26 @@ export default function MovieDetail() {
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13.5, lineHeight: 1.6, color: '#cfcfcf' }}>When mysterious spacecraft touch down across the globe, a linguist is recruited to make contact. As she races to find a way to communicate, she confronts questions that reach beyond language itself.</div>
         </div>
 
+        {/* Private rating row */}
+        <div style={{ padding: '20px 20px 0' }}>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8A8A8A', marginBottom: 10 }}>Your Rating</div>
+          <div style={{ background: '#1A1A1A', borderRadius: 14, padding: '14px 16px' }}>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+              {[1, 2, 3, 4, 5].map(star => (
+                <svg key={star} width="28" height="28" viewBox="0 0 24 24" fill="#FFC93C" stroke="none">
+                  <path d="M12 3l2.6 5.6 6 .6-4.5 4.2 1.2 5.9L12 16.9 6.7 19.3l1.2-5.9L3.4 9.2l6-.6z"/>
+                </svg>
+              ))}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" strokeWidth="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: '#6b6b6b', fontStyle: 'italic' }}>Your ratings are private. They just make your picks smarter.</span>
+            </div>
+          </div>
+        </div>
+
         {/* Similar titles */}
         <div style={{ padding: '22px 0 16px' }}>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8A8A8A', margin: '0 20px 12px' }}>Similar Titles</div>
